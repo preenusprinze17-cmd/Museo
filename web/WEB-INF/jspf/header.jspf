@@ -1,0 +1,52 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="util.Html" %>
+<%
+    // Shared top part of every dashboard page (the page sets "pageTitle" before including this file)
+    String ctx = request.getContextPath();
+    String role = (String) session.getAttribute("role");
+    String who = (String) session.getAttribute("userName");
+    boolean isAdmin = "ADMIN".equals(role);
+    String flashMsg = (String) session.getAttribute("flash");
+    String flashType = (String) session.getAttribute("flashType");
+    session.removeAttribute("flash");
+    session.removeAttribute("flashType");
+    response.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+    response.setHeader("Pragma", "no-cache");
+    response.setDateHeader("Expires", 0);
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Museo - <%= Html.esc(pageTitle) %></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<%= ctx %>/css/style.css">
+    <link rel="stylesheet" href="<%= ctx %>/css/app.css">
+</head>
+<body class="app">
+<header class="topbar">
+    <a class="brand" href="<%= ctx %><%= isAdmin ? "/admin/dashboard.jsp" : "/user/dashboard.jsp" %>">MUSEO</a>
+    <nav class="nav">
+<% if (isAdmin) { %>
+        <a href="<%= ctx %>/admin/dashboard.jsp">Dashboard</a>
+        <a href="<%= ctx %>/admin/museums.jsp">Museums</a>
+        <a href="<%= ctx %>/admin/shows.jsp">Shows</a>
+        <a href="<%= ctx %>/admin/bookings.jsp">Bookings</a>
+<% } else { %>
+        <a href="<%= ctx %>/user/dashboard.jsp">Home</a>
+        <a href="<%= ctx %>/user/museums.jsp">Museums</a>
+        <a href="<%= ctx %>/user/shows.jsp">Shows</a>
+        <a href="<%= ctx %>/user/bookings.jsp">My Bookings</a>
+<% } %>
+    </nav>
+    <form class="logout" method="post" action="<%= ctx %>/logout">
+        <button class="btn btn-light btn-sm" type="submit">Log out (<%= Html.esc(who) %>)</button>
+    </form>
+</header>
+<main class="page">
+<% if (flashMsg != null) { %>
+    <div class="notice <%= "error".equals(flashType) ? "notice-error" : "notice-ok" %>"><%= Html.esc(flashMsg) %></div>
+<% } %>

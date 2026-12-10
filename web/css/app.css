@@ -1,0 +1,131 @@
+/* ============================================================
+   app.css - layout for the Museo dashboards (user + admin)
+   Loaded AFTER style.css. It re-uses the colours and fonts
+   (variables such as --hazel and --brass) defined in style.css.
+   It is a separate file, so the login and registration pages
+   are not affected in any way.
+   ============================================================ */
+
+body.app { background: var(--linen); min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ---------- top bar ---------- */
+.topbar { background: var(--hazel); color: var(--linen); display: flex; align-items: center;
+          flex-wrap: wrap; gap: 8px 32px; padding: 14px 32px; }
+.topbar .brand { font-family: var(--font-heading); font-size: 24px; letter-spacing: 0.28em;
+                 color: var(--linen); border-bottom: 0; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 20px; flex: 1; }
+body.app .nav a { color: #F0E2CC; font-weight: 400; font-size: 15px; border-bottom: 2px solid transparent; }
+body.app .nav a:hover { color: #fff; border-bottom-color: var(--brass); }
+.logout { margin: 0; }
+
+/* ---------- page area ---------- */
+.page { width: 100%; max-width: 1100px; margin: 32px auto; padding: 0 24px; flex: 1; }
+.page h1, .page h2, .page h3 { font-family: var(--font-heading); font-weight: 500; color: var(--cocoa); }
+.page h1 { font-size: 32px; margin: 0 0 8px; }
+.page h2 { font-size: 24px; margin: 40px 0 16px; }
+.page h3 { font-size: 19px; margin: 0 0 8px; }
+.muted { color: var(--cocoa-soft); font-size: 15px; }
+.footer { text-align: center; padding: 24px; font-size: 13px; color: var(--cocoa-soft); border-top: 1px solid var(--latte); }
+
+.hero { background: #EFE3CF; border: 1px solid var(--latte); border-radius: 8px; padding: 32px; }
+.hero .gold-rule { margin: 16px 0 8px; }
+.panel { background: var(--linen-soft); border: 1px solid var(--latte); border-radius: 8px; padding: 24px; margin-bottom: 24px; }
+
+/* ---------- messages ---------- */
+.notice { padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 15px; border: 1px solid; }
+.notice-ok { color: var(--moss); background: #EDF3E8; border-color: #C9DBC0; }
+.notice-error { color: var(--brick); background: #FBF1EE; border-color: #EBC7C0; }
+.notice-test { color: #7A5A12; background: #FBF3DC; border-color: #E8D39A; }
+
+/* ---------- buttons (higher specificity than style.css submit button) ---------- */
+body.app .btn { display: inline-block; width: auto; margin: 0; padding: 10px 18px; font-family: var(--font-body);
+                font-size: 14px; font-weight: 500; letter-spacing: 0.03em; border-radius: 6px; cursor: pointer;
+                text-decoration: none; border: 1px solid transparent; box-shadow: none; }
+body.app .btn-primary { background: var(--hazel); color: #fff; border-color: var(--hazel); }
+body.app .btn-primary:hover { background: var(--hazel-deep); border-color: var(--hazel-deep); color: #fff; box-shadow: inset 0 -3px 0 var(--brass); }
+body.app .btn-outline { background: transparent; color: var(--hazel); border-color: var(--hazel); }
+body.app .btn-outline:hover { background: #F0E4D0; color: var(--hazel-deep); }
+body.app .btn-light { background: transparent; color: var(--linen); border-color: #D9BC95; }
+body.app .btn-light:hover { background: rgba(255,255,255,0.12); color: #fff; }
+body.app .btn-danger { background: transparent; color: var(--brick); border-color: var(--brick); }
+body.app .btn-danger:hover { background: #FBF1EE; }
+body.app .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+body.app .btn-sm { padding: 6px 12px; font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.actions form { margin: 0; }
+
+/* ---------- cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.card { background: var(--linen-soft); border: 1px solid var(--latte); border-radius: 8px; overflow: hidden;
+        display: flex; flex-direction: column; }
+.card-img { width: 100%; height: 160px; object-fit: cover; display: block; background: #E8D8BE; }
+.card-img-empty { height: 160px; background: #E8D8BE; display: flex; align-items: center; justify-content: center;
+                  font-family: var(--font-heading); letter-spacing: 0.28em; color: var(--hazel); }
+.card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-body p { margin: 0; font-size: 14px; color: var(--cocoa-soft); }
+.card-body .actions { margin-top: auto; padding-top: 8px; }
+a.card-link { border-bottom: 0; color: inherit; font-weight: 400; }
+.stat { background: var(--linen-soft); border: 1px solid var(--latte); border-radius: 8px; padding: 20px; }
+.stat strong { display: block; font-family: var(--font-heading); font-size: 36px; color: var(--hazel); font-weight: 500; }
+.stat span { font-size: 14px; color: var(--cocoa-soft); }
+
+/* ---------- badges ---------- */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 500; border: 1px solid; }
+.badge-ok { color: var(--moss); background: #EDF3E8; border-color: #C9DBC0; }
+.badge-bad { color: var(--brick); background: #FBF1EE; border-color: #EBC7C0; }
+.badge-muted { color: var(--cocoa-soft); background: #F1E9DA; border-color: var(--latte); }
+.badge-test { color: #7A5A12; background: #FBF3DC; border-color: #E8D39A; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; background: var(--linen-soft); border: 1px solid var(--latte); border-radius: 8px; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { text-align: left; background: #EFE3CF; color: var(--cocoa); font-weight: 500; white-space: nowrap; }
+.table th, .table td { padding: 12px 14px; border-bottom: 1px solid var(--latte); vertical-align: top; }
+.table tr:last-child td { border-bottom: 0; }
+.table details summary { cursor: pointer; color: var(--hazel); font-weight: 500; }
+.table details p { margin: 8px 0 0; max-width: 360px; color: var(--cocoa-soft); }
+.empty { padding: 32px; text-align: center; color: var(--cocoa-soft); }
+
+/* ---------- forms ---------- */
+body.app select, body.app textarea { width: 100%; padding: 12px 14px; font-family: var(--font-body); font-size: 15px;
+        color: var(--cocoa); background: var(--linen-soft); border: 1px solid var(--latte); border-radius: var(--radius); }
+body.app select:focus, body.app textarea:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(184,147,90,0.25); }
+body.app textarea { min-height: 120px; resize: vertical; }
+body.app input:disabled, body.app select:disabled { background: #F1E9DA; color: var(--cocoa-soft); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 24px; }
+.form-card { max-width: 720px; }
+body.app .field label { margin-top: 24px; }
+.hint { font-size: 13px; color: var(--cocoa-soft); margin: 6px 0 0; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 16px; align-items: end; }
+body.app .filters .field label { margin-top: 16px; font-size: 13px; }
+body.app input.qty { width: 90px; }
+.radio-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.radio-row label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; }
+body.app .radio-row input { width: auto; }
+.total-line { display: flex; justify-content: space-between; font-size: 18px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--latte); }
+
+/* ---------- ticket ---------- */
+.ticket { background: var(--linen-soft); border: 2px dashed var(--brass); border-radius: 8px; padding: 28px; }
+.ticket h2 { margin-top: 0; }
+.ticket dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 16px 0 0; }
+.ticket dt { color: var(--cocoa-soft); }
+.ticket dd { margin: 0; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 700px) {
+  .topbar { padding: 12px 16px; }
+  .page { padding: 0 16px; margin: 24px auto; }
+  .hero { padding: 24px 20px; }
+  .page h1 { font-size: 26px; }
+}
+
+/* ---------- printing a ticket ---------- */
+@media print {
+  .topbar, .footer, .no-print, .notice { display: none !important; }
+  body.app { background: #fff; }
+  .page { margin: 0; max-width: none; }
+}
+
+/* ---------- small pictures for shows ---------- */
+.card-img.card-img-sm { height: 120px; }
+.thumb { display: block; width: 100%; max-width: 220px; height: 120px; object-fit: cover; border-radius: 6px; margin-bottom: 12px; }

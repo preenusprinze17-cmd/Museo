@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Museo - Log In</title>
+
+    <!-- Fonts: Playfair Display (headings) and Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="auth-page">
+
+        <!-- Left side: Museo brand panel -->
+        <section class="brand-panel">
+            <p class="wordmark">MUSEO</p>
+            <p class="tagline">Book your visit to the world's finest galleries.</p>
+
+            <svg class="brand-art" viewBox="0 0 240 150" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linejoin="round" role="img"
+                 aria-label="Line drawing of a museum with columns">
+                <polygon points="20,52 120,12 220,52"/>
+                <rect x="20" y="52" width="200" height="10"/>
+                <rect x="42" y="62" width="12" height="66"/>
+                <rect x="78" y="62" width="12" height="66"/>
+                <rect x="114" y="62" width="12" height="66"/>
+                <rect x="150" y="62" width="12" height="66"/>
+                <rect x="186" y="62" width="12" height="66"/>
+                <rect x="20" y="128" width="200" height="6"/>
+                <rect x="12" y="134" width="216" height="6"/>
+                <rect x="4" y="140" width="232" height="6"/>
+            </svg>
+        </section>
+
+        <!-- Right side: login form -->
+        <section class="form-panel">
+            <div class="form-card">
+                <h1>Welcome back</h1>
+                <p class="intro">Log in to view museums and manage your bookings.</p>
+                <hr class="gold-rule">
+
+                <form id="loginForm" novalidate>
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="name@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit">Log in</button>
+                </form>
+
+                <p id="message" role="status" aria-live="polite"></p>
+
+                <p class="switch-text">New to Museo?
+                    <a href="registration.html">Create an account</a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Login-specific JavaScript -->
+    <script src="js/login.js"></script>
+</body>
+</html>

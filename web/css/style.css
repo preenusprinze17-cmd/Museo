@@ -1,0 +1,365 @@
+/* ============================================================
+   style.css  -  Museo design system
+   Used by: registration.html, login.html (and future pages)
+
+   1. Design tokens (colours, fonts, spacing)
+   2. Base styles
+   3. Auth layout (brand panel + form panel)
+   4. Forms, buttons, messages
+   5. Responsive rules
+   ============================================================ */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+    /* Colours - warm browns, light to medium (nothing very dark) */
+    --linen:      #F7F0E4;   /* page background */
+    --linen-soft: #FDF9F2;   /* input background */
+    --latte:      #E2D0B6;   /* borders, soft lines */
+    --hazel:      #8A5A3B;   /* main brown: brand panel, buttons */
+    --hazel-deep: #744A2F;   /* button hover */
+    --cocoa:      #4A3426;   /* text */
+    --cocoa-soft: #7A6454;   /* secondary text */
+    --brass:      #B8935A;   /* gold accent: lines, focus */
+    --brick:      #A63D2F;   /* errors */
+    --moss:       #4F7A4F;   /* success */
+
+    /* Fonts */
+    --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Spacing (8px grid) */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-6: 48px;
+
+    --radius: 6px;
+}
+
+/* ---------- 2. BASE STYLES ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--cocoa);
+    background: var(--linen);
+}
+
+a {
+    color: var(--hazel);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--brass);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+a:hover {
+    color: var(--hazel-deep);
+    border-bottom-color: var(--hazel-deep);
+}
+
+/* Visible keyboard focus for links and buttons */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--brass);
+    outline-offset: 3px;
+}
+
+/* ---------- 3. AUTH LAYOUT ---------- */
+.auth-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* Left side: brand panel */
+.brand-panel {
+    background: var(--hazel);
+    color: var(--linen);
+    padding: var(--space-6) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-3);
+}
+
+.wordmark {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 44px;
+    letter-spacing: 0.28em;
+    padding-left: 0.28em; /* balances the letter-spacing so the word looks centred */
+}
+
+.tagline {
+    margin: 0;
+    max-width: 30ch;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #F0E2CC;
+}
+
+.brand-art {
+    width: min(320px, 100%);
+    height: auto;
+    color: #E9D3AE;   /* line colour used by the SVG (stroke="currentColor") */
+}
+
+/* Right side: form panel */
+.form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6) var(--space-4);
+}
+
+.form-card {
+    width: 100%;
+    max-width: 420px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.form-card h1 {
+    margin: 0 0 var(--space-1);
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 34px;
+    line-height: 1.2;
+    color: var(--cocoa);
+}
+
+.form-card .intro {
+    margin: 0;
+    color: var(--cocoa-soft);
+    font-size: 15px;
+}
+
+.gold-rule {
+    width: 48px;
+    height: 2px;
+    margin: var(--space-3) 0 var(--space-1);
+    background: var(--brass);
+    border: 0;
+}
+
+/* ---------- 4. FORMS, BUTTONS, MESSAGES ---------- */
+form label {
+    display: block;
+    margin-top: var(--space-3);
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cocoa);
+}
+
+form input {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--cocoa);
+    background: var(--linen-soft);
+    border: 1px solid var(--latte);
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input::placeholder {
+    color: #A8947F;
+}
+
+form input:hover {
+    border-color: var(--brass);
+}
+
+form input:focus {
+    outline: none;
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px rgba(184, 147, 90, 0.25);
+}
+
+/* Error state (classes are added by script.js / login.js) */
+form input.input-error {
+    border-color: var(--brick);
+    background: #FBF1EE;
+}
+
+form input.input-error:focus {
+    box-shadow: 0 0 0 3px rgba(166, 61, 47, 0.2);
+}
+
+.field-error {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--brick);
+}
+
+.field-error:empty {
+    display: none;
+}
+
+/* Main button */
+button[type="submit"] {
+    width: 100%;
+    margin-top: var(--space-4);
+    padding: 14px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+    background: var(--hazel);
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+button[type="submit"]:hover {
+    background: var(--hazel-deep);
+    box-shadow: inset 0 -3px 0 var(--brass);   /* thin gold line appears on hover */
+}
+
+button[type="submit"]:active {
+    background: var(--hazel-deep);
+}
+
+/* "Already have an account?" line */
+.switch-text {
+    margin: var(--space-3) 0 0;
+    text-align: center;
+    font-size: 15px;
+    color: var(--cocoa-soft);
+}
+
+/* Success / error message under the form */
+#message {
+    margin-top: var(--space-2);
+    padding: 12px 14px;
+    font-size: 14px;
+    text-align: center;
+    border-radius: var(--radius);
+}
+
+#message:empty {
+    display: none;
+}
+
+#message.success {
+    color: var(--moss);
+    background: #EDF3E8;
+    border: 1px solid #C9DBC0;
+}
+
+#message.error {
+    color: var(--brick);
+    background: #FBF1EE;
+    border: 1px solid #EBC7C0;
+}
+
+/* One gentle fade when the page loads */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ---------- 5. RESPONSIVE ---------- */
+
+/* Tablet and phone: brand panel becomes a slim header on top */
+@media (max-width: 860px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .brand-panel {
+        padding: var(--space-3) var(--space-2);
+    }
+
+    .wordmark {
+        font-size: 30px;
+    }
+
+    .tagline,
+    .brand-art {
+        display: none;
+    }
+
+    .form-panel {
+        padding: var(--space-4) var(--space-2) var(--space-6);
+    }
+
+    .form-card h1 {
+        font-size: 28px;
+    }
+}
+
+/* Respect people who turn off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    .form-card {
+        animation: none;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+/* ---------- 6. EXTRAS: password Show/Hide button and JSON preview ---------- */
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 72px;   /* space for the Show/Hide button */
+}
+
+.toggle-password {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    padding: 0 14px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--hazel);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: var(--hazel-deep);
+}
+
+.json-output {
+    margin: var(--space-2) 0 0;
+    padding: 14px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--cocoa);
+    background: #F1E6D3;
+    border: 1px solid var(--latte);
+    border-radius: var(--radius);
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+.json-output:empty {
+    display: none;
+}

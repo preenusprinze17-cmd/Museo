@@ -1,0 +1,20 @@
+<div class="card">
+<% if (s.imageUrl != null && !s.imageUrl.isEmpty()) { %>
+    <img class="card-img card-img-sm" src="<%= Html.esc(s.imageUrl) %>" alt="<%= Html.esc(s.name) %>" referrerpolicy="no-referrer" loading="lazy"
+         onerror="this.style.display='none'">
+<% } %>
+    <div class="card-body">
+        <h3><%= Html.esc(s.name) %></h3>
+        <p><strong><%= Html.esc(s.museumName) %></strong></p>
+        <p><%= Html.esc(s.dateText()) %> &middot; <%= Html.esc(s.timeText()) %></p>
+        <p><%= Html.esc(s.description.length() > 110 ? s.description.substring(0, 110) + "..." : s.description) %></p>
+        <p>Adult Rs. <%= s.priceAdult %> &middot; <%= s.available() %> of <%= s.capacity %> tickets left</p>
+        <div class="actions">
+<% if (s.bookable()) { %>
+            <a class="btn btn-primary btn-sm" href="<%= ctx %>/user/book.jsp?showId=<%= s.id %>">Book tickets</a>
+<% } else { %>
+            <span class="badge badge-bad">Sold out</span>
+<% } %>
+        </div>
+    </div>
+</div>

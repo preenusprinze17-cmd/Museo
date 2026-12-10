@@ -1,0 +1,15 @@
+<div class="card">
+<% if (m.imageUrl != null && !m.imageUrl.isEmpty()) { %>
+    <img class="card-img" src="<%= Html.esc(m.imageUrl) %>" alt="<%= Html.esc(m.name) %>" referrerpolicy="no-referrer" loading="lazy"
+         onerror="this.outerHTML='<div class=&quot;card-img-empty&quot;>MUSEO</div>'">
+<% } else { %>
+    <div class="card-img-empty">MUSEO</div>
+<% } %>
+    <div class="card-body">
+        <h3><%= Html.esc(m.name) %></h3>
+        <p><strong>Location:</strong> <%= Html.esc(m.location) %></p>
+        <p><strong>Hours:</strong> <%= Html.esc(m.openingHours) %></p>
+        <p><%= Html.esc(m.description.length() > 120 ? m.description.substring(0, 120) + "..." : m.description) %></p>
+        <div class="actions"><a class="btn btn-outline btn-sm" href="<%= ctx %>/user/museum-details.jsp?id=<%= m.id %>">View details</a></div>
+    </div>
+</div>
