@@ -1,0 +1,9 @@
+# Compiled Java files
+*.class
+bin/
+out/
+web/WEB-INF/classes/
+# Environment files
+.env
+
+# IDE files (optional)
